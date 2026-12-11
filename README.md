@@ -1,0 +1,241 @@
+# DNSCORE – DNS Caching Resolver
+
+A DNS caching resolver implemented in C using UDP sockets, with a Python-powered web dashboard for domain lookups, cache monitoring, and algorithm visualization.
+
+## Overview
+
+DNSCORE is a DNS forwarding resolver that receives DNS queries, checks its local cache, and forwards cache misses to an upstream DNS server.
+
+It demonstrates core Systems Programming concepts, including UDP network communication, DNS packet processing, hash tables, linked lists, caching, and memory management.
+
+The project also includes a web-based dashboard that displays live cache statistics and visualizes the resolver's internal caching algorithms.
+
+## Features
+
+### DNS Resolver
+- UDP-based DNS query handling.
+- DNS query parsing and response processing.
+- Forwarding requests to an upstream DNS server.
+- Support for A (IPv4) and AAAA (IPv6) queries through the web dashboard.
+- DNS response validation.
+- Local resolver binding on `127.0.0.1:5300`.
+
+### Caching Algorithms
+- **Hash Table:** Uses FNV-1a-inspired hashing with separate chaining for cache lookup.
+- **LRU (Least Recently Used):** Replaces the least recently used entry when the cache reaches capacity.
+- **TTL (Time To Live):** Automatically expires cached DNS responses according to their TTL values.
+
+### Web Dashboard
+- Domain lookup interface.
+- Live Hash Table visualization with 257 buckets.
+- LRU cache ordering visualization.
+- Remaining TTL monitoring.
+- Cache performance statistics:
+  - Cache hits
+  - Cache misses
+  - LRU evictions
+  - Expired entries
+- DNS query results display.
+
+## Technologies Used
+
+| Component | Technology |
+|---|---|
+| Core Resolver | C |
+| Networking | UDP / Winsock |
+| Web Server | Python |
+| Frontend | HTML, CSS, JavaScript |
+| DNS Protocol | DNS over UDP |
+| Cache Structure | Hash Table |
+| Replacement Algorithm | LRU |
+
+## Project Structure
+
+```text
+DNS-RESOLVER/
+│
+├── src/
+│   └── main.c
+│
+├── gui/
+│   ├── app.py
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+│
+├── build/
+│   └── .gitkeep
+│
+├── tests/
+│   ├── udp_listener_test.ps1
+│   └── regression/
+│       ├── regression.py
+│       ├── refactor.diff
+│       ├── baseline_original/
+│       ├── results_refactored/
+│       └── shim/
+│
+├── .gitignore
+└── README.md
+```
+
+## Requirements
+
+- Windows operating system for the main resolver.
+- GCC compiler with Windows Winsock support (MinGW-w64).
+- Python 3.
+- A working internet connection for forwarding DNS queries to the configured upstream server.
+
+The Python dashboard uses Python standard-library modules and does not require additional third-party packages.
+
+## Build Instructions
+
+Open a terminal in the project root directory.
+
+Create the build directory if it does not already exist:
+
+```cmd
+mkdir build
+```
+
+Compile the C resolver:
+
+```cmd
+gcc -Wall -Wextra -std=c11 src/main.c -o build/dns_resolver.exe -lws2_32
+```
+
+## Running the Project
+
+The resolver and web dashboard must run in separate terminals.
+
+### Terminal 1: Start the DNS Resolver
+
+```cmd
+build\dns_resolver.exe
+```
+
+The resolver listens on:
+
+```text
+127.0.0.1:5300
+```
+
+### Terminal 2: Start the Web Dashboard
+
+```cmd
+python gui/app.py
+```
+
+Open the dashboard in your browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Dashboard API
+
+The Python web server provides the following endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Dashboard interface |
+| GET | `/health` | Web server health check |
+| GET | `/api/stats` | Retrieves cache statistics |
+| POST | `/api/lookup` | Performs a DNS lookup |
+
+Example lookup request:
+
+```json
+{
+  "domain": "example.com",
+  "type": "A"
+}
+```
+
+Supported record types: `A` and `AAAA`.
+
+## Testing
+
+The project includes a regression testing harness under:
+
+```text
+tests/regression/
+```
+
+The regression harness tests resolver behavior, including:
+
+- DNS query handling.
+- Cache hits and misses.
+- TTL expiration.
+- LRU eviction.
+- Malformed and truncated queries.
+- DNS error responses.
+- UDP server behavior.
+
+The regression harness uses a Winsock compatibility shim and a simulated DNS environment. It is designed for a compatible Linux/WSL environment with GCC and the required POSIX utilities.
+
+Run it from the project root in that environment:
+
+```bash
+python3 tests/regression/regression.py
+```
+
+The Windows UDP listener test is available at:
+
+```text
+tests/udp_listener_test.ps1
+```
+
+## Configuration
+
+The resolver uses the following default network settings:
+
+| Setting | Value |
+|---|---|
+| Local DNS Host | `127.0.0.1` |
+| Local DNS Port | `5300` |
+| Upstream DNS Server | `8.8.8.8` |
+| Upstream DNS Port | `53` |
+| Web Dashboard Host | `127.0.0.1` |
+| Web Dashboard Port | `8000` |
+| Cache Capacity | `128` |
+| Hash Table Buckets | `257` |
+
+The web dashboard reads cache statistics from:
+
+```text
+build/cache_status.json
+```
+
+This file is generated by the C resolver at runtime.
+
+**Important:** The `build` directory must exist before starting the resolver.
+
+## Error Handling
+
+The project includes handling for common DNS and networking errors, including:
+
+- Invalid DNS queries.
+- Malformed DNS packets.
+- DNS response errors.
+- Upstream DNS timeouts.
+- Unsupported DNS record types.
+- Missing cache statistics.
+- Invalid web API requests.
+
+## Limitations
+
+- The resolver uses UDP for DNS communication.
+- The web dashboard currently supports A and AAAA lookups.
+- The resolver binds to the local loopback interface and is intended for local demonstration and testing.
+- The upstream DNS server is configured as `8.8.8.8`.
+- The regression harness requires a compatible Linux/WSL environment.
+
+## Academic Purpose
+
+This project was developed as a Systems Programming project to demonstrate practical concepts in network programming, DNS protocol handling, caching algorithms, data structures, and client-server communication.
+
+---
+
+**DNSCORE – DNS Caching Resolver**  
+Built with C, UDP, Python, HTML, CSS, and JavaScript.

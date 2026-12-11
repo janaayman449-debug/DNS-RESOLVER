@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNS Resolver | Cyber Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">⌘</div>
+                <div>
+                    <h2>DNS<span>CORE</span></h2>
+                    <small>NETWORK INTELLIGENCE</small>
+                </div>
+            </div>
+
+            <div class="side-label">WORKSPACE</div>
+
+            <a class="nav active" href="#">
+                <span>◈</span> Dashboard
+            </a>
+
+            <a class="nav" href="#lookup">
+                <span>⌕</span> DNS Lookup
+            </a>
+
+            <a class="nav" href="#algorithms">
+                <span>⌘</span> Algorithms
+            </a>
+
+            <a class="nav" href="#cacheMonitor">
+                <span>◷</span> Cache Monitor
+            </a>
+
+            <a class="nav" href="#results">
+                <span>▤</span> Query Results
+            </a>
+
+            <div class="side-bottom">
+
+                <div class="server-card">
+                    <div class="server-heading">
+                        <span class="status-dot"></span>
+                        LOCAL SERVER
+                    </div>
+
+                    <strong>127.0.0.1:5300</strong>
+                    <small>UDP · C Resolver</small>
+                </div>
+
+                <div class="version">DNSCORE v1.0.0</div>
+
+            </div>
+        </aside>
+
+
+        <main class="main">
+
+            <header class="topbar">
+
+                <div>
+                    <div class="breadcrumb">
+                        WORKSPACE / <span>DASHBOARD</span>
+                    </div>
+
+                    <h1>DNS <span>Resolver</span></h1>
+
+                    <p>
+                        Explore domains. Resolve addresses.
+                        Monitor your DNS cache.
+                    </p>
+                </div>
+
+                <div class="top-status">
+                    <span class="status-dot"></span>
+                    LOCAL MODE
+                </div>
+
+            </header>
+
+
+            <section class="welcome">
+
+                <div>
+                    <div class="eyebrow">NETWORK CONTROL CENTER</div>
+
+                    <h2>Your DNS. <span>Your Control.</span></h2>
+
+                    <p>
+                        Run domain lookups through your own caching resolver.
+                    </p>
+                </div>
+
+                <div class="welcome-art">
+                    <div class="orbit orbit-a"></div>
+                    <div class="orbit orbit-b"></div>
+                    <div class="planet">DNS</div>
+                </div>
+
+            </section>
+
+
+            <section class="stats">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">⌕</div>
+                    <div class="stat-title">RESOLVER</div>
+                    <div class="stat-value">ACTIVE</div>
+                    <div class="stat-note">Local UDP service</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">↗</div>
+                    <div class="stat-title">UPSTREAM DNS</div>
+                    <div class="stat-value">8.8.8.8</div>
+                    <div class="stat-note">Google Public DNS</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon cyan">◈</div>
+                    <div class="stat-title">RECORD TYPES</div>
+                    <div class="stat-value">A / AAAA</div>
+                    <div class="stat-note">IPv4 and IPv6 lookup</div>
+                </article>
+
+            </section>
+
+
+            <!-- ALGORITHM VISUALIZATION -->
+
+            <section class="algorithms-section" id="algorithms">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">CORE ENGINE</div>
+                        <h2>Algorithm Visualization</h2>
+                        <p>
+                            Real-time visualization of your DNS caching algorithms.
+                        </p>
+                    </div>
+
+                    <span class="live-pill">
+                        <i></i> LIVE CACHE DATA
+                    </span>
+                </div>
+
+
+                <div class="algorithm-cards">
+
+                    <!-- HASH TABLE -->
+
+                    <article class="algorithm-card hash-card">
+
+                        <div class="algorithm-icon">⌘</div>
+
+                        <div class="algorithm-name">HASH TABLE</div>
+
+                        <h3>Fast Cache Lookup</h3>
+
+                        <p>
+                            FNV-1a inspired hashing with separate chaining.
+                        </p>
+
+                        <div class="algorithm-metric">
+                            <span>Cache Entries</span>
+                            <strong id="hashEntries">0</strong>
+                        </div>
+
+                        <div class="algorithm-metric">
+                            <span>Hash Buckets</span>
+                            <strong id="hashBuckets">257</strong>
+                        </div>
+
+                        <div class="bucket-visual" id="bucketVisual">
+                            <!-- Generated by JavaScript -->
+                        </div>
+
+                        <small class="algorithm-caption" id="hashTableCaption">
+                            All 257 hash indexes · occupied buckets show cached domains · highlighted buckets contain collisions
+                        </small>
+
+                    </article>
+
+
+                    <!-- LRU -->
+
+                    <article class="algorithm-card lru-card">
+
+                        <div class="algorithm-icon">⇄</div>
+
+                        <div class="algorithm-name">LRU ALGORITHM</div>
+
+                        <h3>Least Recently Used</h3>
+
+                        <p>
+                            Entries are reordered whenever a cached answer is accessed.
+                        </p>
+
+                        <div class="lru-labels">
+                            <span>MRU · NEWEST</span>
+                            <span>OLDEST · LRU</span>
+                        </div>
+
+                        <div class="lru-list" id="lruList">
+                            <div class="algorithm-empty">
+                                Waiting for cache data...
+                            </div>
+                        </div>
+
+                        <small class="algorithm-caption">
+                            Actual order from the C resolver
+                        </small>
+
+                    </article>
+
+
+                    <!-- TTL -->
+
+                    <article class="algorithm-card ttl-card">
+
+                        <div class="algorithm-icon">◷</div>
+
+                        <div class="algorithm-name">TTL MANAGEMENT</div>
+
+                        <h3>Time To Live</h3>
+
+                        <p>
+                            Cached DNS records expire automatically when their TTL reaches zero.
+                        </p>
+
+                        <div class="ttl-list" id="ttlList">
+                            <div class="algorithm-empty">
+                                Waiting for cache data...
+                            </div>
+                        </div>
+
+                        <small class="algorithm-caption">
+                            Remaining TTL of cached responses
+                        </small>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- CACHE MONITOR -->
+
+            <section class="cache-monitor" id="cacheMonitor">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">CACHE PERFORMANCE</div>
+                        <h2>Cache Monitor</h2>
+                        <p>
+                            Statistics collected directly from the C backend.
+                        </p>
+                    </div>
+
+                    <span class="monitor-status" id="cacheConnection">
+                        WAITING FOR BACKEND
+                    </span>
+                </div>
+
+
+                <div class="monitor-stats">
+
+                    <div class="monitor-stat">
+                        <span>Cache Hits</span>
+                        <strong id="cacheHits">0</strong>
+                        <small>Requests served from cache</small>
+                    </div>
+
+                    <div class="monitor-stat">
+                        <span>Cache Misses</span>
+                        <strong id="cacheMisses">0</strong>
+                        <small>Requests forwarded upstream</small>
+                    </div>
+
+                    <div class="monitor-stat">
+                        <span>LRU Evictions</span>
+                        <strong id="cacheEvictions">0</strong>
+                        <small>Entries removed when full</small>
+                    </div>
+
+                    <div class="monitor-stat">
+                        <span>Expired Entries</span>
+                        <strong id="cacheExpired">0</strong>
+                        <small>Entries removed after TTL</small>
+                    </div>
+
+                </div>
+
+
+                <div class="cache-capacity">
+
+                    <div class="capacity-heading">
+                        <span>Cache Capacity</span>
+                        <strong id="capacityText">0 / 128</strong>
+                    </div>
+
+                    <div class="capacity-track">
+                        <div id="capacityBar"></div>
+                    </div>
+
+                </div>
+
+                <div class="last-update" id="lastUpdate">
+                    Waiting for first statistics update...
+                </div>
+
+            </section>
+
+
+            <!-- DNS LOOKUP -->
+
+            <section class="content-grid" id="lookup">
+
+                <article class="panel lookup-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <div class="eyebrow">QUERY ENGINE</div>
+                            <h3>Domain Lookup</h3>
+                        </div>
+
+                        <span class="live-pill">
+                            <i></i> READY
+                        </span>
+
+                    </div>
+
+
+                    <label for="domain">DOMAIN NAME</label>
+
+                    <div class="domain-input">
+                        <span>⌕</span>
+
+                        <input
+                            id="domain"
+                            type="text"
+                            value="example.com"
+                            placeholder="Enter domain name..."
+                        >
+                    </div>
+
+
+                    <label for="recordType">RECORD TYPE</label>
+
+                    <select id="recordType">
+                        <option value="A">A — IPv4 Address</option>
+                        <option value="AAAA">AAAA — IPv6 Address</option>
+                    </select>
+
+
+                    <button id="lookupBtn" onclick="lookupDomain()">
+                        <span>⌕</span> Resolve Domain
+                        <b>→</b>
+                    </button>
+
+                    <div class="helper">
+                        Your query will be sent to the local C DNS resolver.
+                    </div>
+
+                </article>
+
+
+                <article class="panel info-panel">
+
+                    <div class="eyebrow">HOW IT WORKS</div>
+
+                    <h3>Smart DNS Caching</h3>
+
+                    <p>
+                        Every lookup follows a simple resolution flow.
+                    </p>
+
+
+                    <div class="flow-step">
+                        <div class="flow-number">01</div>
+
+                        <div>
+                            <strong>Receive Query</strong>
+                            <small>Your domain request arrives.</small>
+                        </div>
+                    </div>
+
+                    <div class="flow-line"></div>
+
+                    <div class="flow-step">
+                        <div class="flow-number">02</div>
+
+                        <div>
+                            <strong>Check Cache</strong>
+                            <small>Look for a valid cached answer.</small>
+                        </div>
+                    </div>
+
+                    <div class="flow-line"></div>
+
+                    <div class="flow-step">
+                        <div class="flow-number">03</div>
+
+                        <div>
+                            <strong>Resolve & Return</strong>
+                            <small>Forward if needed, then respond.</small>
+                        </div>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- QUERY RESULTS -->
+
+            <section class="panel results-panel" id="results">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <div class="eyebrow">LIVE OUTPUT</div>
+                        <h3>Query Results</h3>
+                    </div>
+
+                    <span class="result-label" id="resultStatus">
+                        WAITING FOR QUERY
+                    </span>
+
+                </div>
+
+
+                <div id="emptyState" class="empty-state">
+
+                    <div class="empty-icon">⌁</div>
+
+                    <strong>No query executed yet</strong>
+
+                    <span>
+                        Enter a domain above to see its DNS records here.
+                    </span>
+
+                </div>
+
+
+                <div id="resultContent" class="result-content hidden"></div>
+
+            </section>
+
+
+            <footer>
+                <span>DNSCORE <b>●</b> SYSTEM OPERATIONAL</span>
+                <span>BUILT WITH C · UDP · PYTHON</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

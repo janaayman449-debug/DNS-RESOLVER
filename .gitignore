@@ -1,0 +1,17 @@
+# Build outputs
+# Build outputs
+build/*.exe
+build/*.dll
+build/*.o
+build/cache_status.json
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

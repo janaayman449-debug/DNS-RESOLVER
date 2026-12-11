@@ -1,0 +1,363 @@
+--- orig_proj/src/main.c	2026-12-09 21:31:42.328046551 +0200
++++ "clean/system project/DNS-Caching-Resolver/src/main.c"	2026-12-09 21:35:45.482600408 +0200
+@@ -85,6 +85,14 @@
+    FNV-1a inspired hash
+    ========================================= */
+ 
++/* One FNV-1a step: mix a single byte into the hash */
++unsigned int fnv_mix(unsigned int hash, unsigned char byte)
++{
++    hash ^= byte;
++    hash *= 16777619u;
++    return hash;
++}
++
+ unsigned int hash_function(
+     const char *domain,
+     uint16_t type,
+@@ -93,25 +101,37 @@
+     unsigned int hash = 2166136261u;
+ 
+     while (*domain)
+-    {
+-        hash ^= (unsigned char)*domain;
+-        hash *= 16777619u;
+-        domain++;
+-    }
++        hash = fnv_mix(hash, (unsigned char)*domain++);
+ 
+-    hash ^= (unsigned char)(type >> 8);
+-    hash *= 16777619u;
++    hash = fnv_mix(hash, (unsigned char)(type >> 8));
++    hash = fnv_mix(hash, (unsigned char)type);
++    hash = fnv_mix(hash, (unsigned char)(qclass >> 8));
++    hash = fnv_mix(hash, (unsigned char)qclass);
+ 
+-    hash ^= (unsigned char)type;
+-    hash *= 16777619u;
+-
+-    hash ^= (unsigned char)(qclass >> 8);
+-    hash *= 16777619u;
++    return hash % HASH_SIZE;
++}
+ 
+-    hash ^= (unsigned char)qclass;
+-    hash *= 16777619u;
++/* Hash bucket of an existing cache entry */
++unsigned int entry_bucket(int index)
++{
++    return hash_function(
++        cache[index].domain,
++        cache[index].type,
++        cache[index].qclass
++    );
++}
+ 
+-    return hash % HASH_SIZE;
++/* Does this cache entry hold the given question? */
++int entry_matches(
++    const CacheEntry *entry,
++    const char *domain,
++    uint16_t type,
++    uint16_t qclass)
++{
++    return entry->used &&
++           entry->type == type &&
++           entry->qclass == qclass &&
++           strcmp(entry->domain, domain) == 0;
+ }
+ 
+ 
+@@ -164,25 +184,22 @@
+             used++;
+     }
+ 
+-    fprintf(file, "{");
+-
+-    fprintf(file, "\"generated_at\":%lld,",
+-            (long long)now);
+-
+-    fprintf(file, "\"hits\":%llu,",
+-            (unsigned long long)cache_hits);
+-
+-    fprintf(file, "\"misses\":%llu,",
+-            (unsigned long long)cache_misses);
+-
+-    fprintf(file, "\"evictions\":%llu,",
+-            (unsigned long long)cache_evictions);
+-
+-    fprintf(file, "\"expired\":%llu,",
+-            (unsigned long long)cache_expired);
+-
+-    fprintf(file, "\"used\":%d,", used);
+-    fprintf(file, "\"capacity\":%d,", CACHE_SIZE);
++    /* Statistics */
++    fprintf(file,
++            "{\"generated_at\":%lld,"
++            "\"hits\":%llu,"
++            "\"misses\":%llu,"
++            "\"evictions\":%llu,"
++            "\"expired\":%llu,"
++            "\"used\":%d,"
++            "\"capacity\":%d,",
++            (long long)now,
++            (unsigned long long)cache_hits,
++            (unsigned long long)cache_misses,
++            (unsigned long long)cache_evictions,
++            (unsigned long long)cache_expired,
++            used,
++            CACHE_SIZE);
+ 
+     /* Hash bucket occupancy */
+     fprintf(file, "\"buckets\":[");
+@@ -221,11 +238,7 @@
+                 ? 0
+                 : cache[i].lifetime - (uint32_t)elapsed;
+ 
+-        unsigned int bucket = hash_function(
+-            cache[i].domain,
+-            cache[i].type,
+-            cache[i].qclass
+-        );
++        unsigned int bucket = entry_bucket(i);
+ 
+         if (!first)
+             fprintf(file, ",");
+@@ -260,8 +273,7 @@
+         current = cache[current].lru_next;
+     }
+ 
+-    fprintf(file, "]");
+-    fprintf(file, "}");
++    fprintf(file, "]}");
+ 
+     fclose(file);
+ }
+@@ -331,7 +343,7 @@
+         lru_remove(index);
+     }
+ 
+-    cache[index].lru_prev = -1;
++    /* lru_prev is already -1 here (reset by lru_remove or never linked) */
+     cache[index].lru_next = lru_head;
+ 
+     if (lru_head != -1)
+@@ -350,11 +362,7 @@
+ 
+ void hash_remove(int index)
+ {
+-    unsigned int bucket = hash_function(
+-        cache[index].domain,
+-        cache[index].type,
+-        cache[index].qclass
+-    );
++    unsigned int bucket = entry_bucket(index);
+ 
+     int current = hash_table[bucket];
+     int previous = -1;
+@@ -380,11 +388,7 @@
+ 
+ void hash_insert(int index)
+ {
+-    unsigned int bucket = hash_function(
+-        cache[index].domain,
+-        cache[index].type,
+-        cache[index].qclass
+-    );
++    unsigned int bucket = entry_bucket(index);
+ 
+     cache[index].hash_next = hash_table[bucket];
+     hash_table[bucket] = index;
+@@ -403,13 +407,12 @@
+     if (!cache[index].used)
+         return;
+ 
++    /* lru_remove already resets lru_prev / lru_next */
+     hash_remove(index);
+     lru_remove(index);
+ 
+     cache[index].used = 0;
+     cache[index].hash_next = -1;
+-    cache[index].lru_prev = -1;
+-    cache[index].lru_next = -1;
+ }
+ 
+ 
+@@ -439,8 +442,8 @@
+         if (n == 0)
+             return offset + 1;
+ 
+-        if ((n & 0xC0) != 0 || n > 63 ||
+-            offset + 1 + n > length)
++        /* n > 63 covers both reserved label types (0x40, 0x80) */
++        if (n > 63 || offset + 1 + n > length)
+             return -1;
+ 
+         offset += 1 + n;
+@@ -499,7 +502,7 @@
+             return 1;
+         }
+ 
+-        if ((n & 0xC0) != 0 || n > 63 ||
++        if (n > 63 ||
+             position + n > length ||
+             used + n + 1 >= 256)
+             return 0;
+@@ -636,6 +639,7 @@
+     int current = hash_table[bucket];
+     time_t now = time(NULL);
+     int changed = 0;
++    CacheEntry *found = NULL;
+ 
+     while (current != -1)
+     {
+@@ -650,22 +654,12 @@
+             cache_expired++;
+             remove_cache_entry(current);
+             changed = 1;
+-
+-            current = next;
+-            continue;
+         }
+-
+-        if (entry->used &&
+-            entry->type == type &&
+-            entry->qclass == qclass &&
+-            strcmp(entry->domain, domain) == 0)
++        else if (entry_matches(entry, domain, type, qclass))
+         {
+             lru_move_to_front(current);
+-
+-            if (changed)
+-                write_cache_status();
+-
+-            return entry;
++            found = entry;
++            break;
+         }
+ 
+         current = next;
+@@ -674,14 +668,31 @@
+     if (changed)
+         write_cache_status();
+ 
+-    return NULL;
++    return found;
+ }
+ 
+ 
+ /* =========================================
+-   SEND CACHED DNS RESPONSE
++   SEND DNS RESPONSES TO THE CLIENT
+    ========================================= */
+ 
++void send_to_client(
++    SOCKET server,
++    struct sockaddr_in *client,
++    int client_length,
++    const unsigned char *data,
++    int length)
++{
++    sendto(
++        server,
++        (const char *)data,
++        length,
++        0,
++        (struct sockaddr *)client,
++        client_length
++    );
++}
++
+ void send_cached(
+     SOCKET server,
+     struct sockaddr_in *client,
+@@ -712,13 +723,12 @@
+         );
+     }
+ 
+-    sendto(
++    send_to_client(
+         server,
+-        (const char *)answer,
+-        entry->response_length,
+-        0,
+-        (struct sockaddr *)client,
+-        client_length
++        client,
++        client_length,
++        answer,
++        entry->response_length
+     );
+ }
+ 
+@@ -828,13 +838,11 @@
+ 
+     uint16_t flags = read_u16(packet + 2);
+ 
+-    if ((flags & 0x8000) == 0)
+-        return;
+-
+-    if ((flags & 0x0200) != 0)
+-        return;
+-
+-    if ((flags & 0x000F) != 0)
++    /* Cache only complete, successful responses:
++       QR set, TC (truncated) clear, RCODE = 0 */
++    if ((flags & 0x8000) == 0 ||
++        (flags & 0x0200) != 0 ||
++        (flags & 0x000F) != 0)
+         return;
+ 
+     CacheEntry temp;
+@@ -849,22 +857,16 @@
+     unsigned int bucket =
+         hash_function(domain, type, qclass);
+ 
+-    int current = hash_table[bucket];
+-
+-    while (current != -1)
++    /* Replace an existing entry for the same question */
++    for (int current = hash_table[bucket];
++         current != -1;
++         current = cache[current].hash_next)
+     {
+-        int next = cache[current].hash_next;
+-
+-        if (cache[current].used &&
+-            cache[current].type == type &&
+-            cache[current].qclass == qclass &&
+-            strcmp(cache[current].domain, domain) == 0)
++        if (entry_matches(&cache[current], domain, type, qclass))
+         {
+             remove_cache_entry(current);
+             break;
+         }
+-
+-        current = next;
+     }
+ 
+     int slot = -1;
+@@ -1060,16 +1062,14 @@
+             continue;
+         }
+ 
+-        response[0] = query[0];
+-        response[1] = query[1];
+-
+-        sendto(
++        /* forward_query() already verified that the response ID
++           equals the query ID, so it can be sent back unchanged. */
++        send_to_client(
+             server,
+-            (const char *)response,
+-            response_length,
+-            0,
+-            (struct sockaddr *)&client,
+-            client_length
++            &client,
++            client_length,
++            response,
++            response_length
+         );
+ 
+         cache_response(
