@@ -186,9 +186,8 @@ function renderCacheStats(data) {
    ========================================= */
 
 function renderHashTable(data) {
-    const buckets = Array.isArray(data.buckets)
-        ? data.buckets
-        : [];
+    const buckets = Array.isArray(data.buckets) ? data.buckets : [];
+    const entries = Array.isArray(data.entries) ? data.entries : [];
 
     document.getElementById("hashEntries").textContent =
         `${data.used} / ${data.capacity}`;
@@ -207,19 +206,78 @@ function renderHashTable(data) {
         return;
     }
 
-    // Show the first 24 buckets as a visual preview.
-    const preview = buckets.slice(0, 24);
+    // Group the actual C cache entries by their exported hash index.
+    const entriesByBucket = new Map();
 
-    visual.innerHTML = preview.map((count, index) => `
-        <div
-            class="bucket-cell ${count > 0 ? "bucket-active" : ""}"
-            title="Bucket ${index}: ${count} entr${count === 1 ? "y" : "ies"}"
-        >
-            ${count > 0 ? count : ""}
-        </div>
-    `).join("");
+    entries.forEach(entry => {
+        const bucketIndex = Number(entry.bucket);
+
+        if (!Number.isInteger(bucketIndex) ||
+            bucketIndex < 0 ||
+            bucketIndex >= buckets.length) {
+            return;
+        }
+
+        if (!entriesByBucket.has(bucketIndex)) {
+            entriesByBucket.set(bucketIndex, []);
+        }
+
+        entriesByBucket.get(bucketIndex).push(entry);
+    });
+
+    visual.innerHTML = buckets.map((rawCount, index) => {
+        const count = Number(rawCount) || 0;
+        const bucketEntries = entriesByBucket.get(index) || [];
+        const hasCollision = count > 1;
+
+        const domains = bucketEntries.length
+            ? bucketEntries.map(entry => {
+                const remaining = getRemainingTTL(entry, data);
+                return `
+                    <span class="bucket-domain" title="${escapeHTML(entry.domain)} · ${getRecordTypeName(entry.type)} · TTL ${remaining}s">
+                        ${escapeHTML(entry.domain)}
+                        <small>${getRecordTypeName(entry.type)} · ${remaining}s</small>
+                    </span>
+                `;
+            }).join("")
+            : "";
+
+        const title = bucketEntries.length
+            ? `Bucket ${index}: ${count} entr${count === 1 ? "y" : "ies"} — ${bucketEntries.map(entry => entry.domain).join(", ")}`
+            : `Bucket ${index}: empty`;
+
+        return `
+            <div
+                class="bucket-cell ${count > 0 ? "bucket-active" : "bucket-empty"} ${hasCollision ? "bucket-collision" : ""}"
+                title="${escapeHTML(title)}"
+                data-bucket="${index}"
+                aria-label="${escapeHTML(title)}"
+            >
+                <div class="bucket-cell-heading">
+                    <span class="bucket-index">#${index}</span>
+                    <span class="bucket-count">${count}</span>
+                </div>
+                ${domains ? `<div class="bucket-domains">${domains}</div>` : ""}
+                ${hasCollision ? `<span class="collision-label">COLLISION · ${count}</span>` : ""}
+            </div>
+        `;
+    }).join("");
+
+    const occupied = buckets.reduce(
+        (total, count) => total + (Number(count) > 0 ? 1 : 0),
+        0
+    );
+    const collisions = buckets.reduce(
+        (total, count) => total + (Number(count) > 1 ? 1 : 0),
+        0
+    );
+
+    const caption = document.getElementById("hashTableCaption");
+    if (caption) {
+        caption.textContent =
+            `${occupied} occupied buckets · ${collisions} collision buckets · all ${buckets.length} indexes shown`;
+    }
 }
-
 
 /* =========================================
    LRU VISUALIZATION
