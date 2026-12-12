@@ -1,0 +1,1062 @@
+====================================
+       DNS CACHING RESOLVER
+====================================
+Local server: 127.0.0.1:5300
+Upstream DNS: 127.0.0.1
+Cache Algorithm: Hash Table + LRU
+Cache Capacity: 128 entries
+Server is running...
+
+Invalid DNS query received.
+Invalid DNS query received.
+Invalid DNS query received.
+Invalid DNS query received.
+Invalid DNS query received.
+Invalid DNS query received.
+Invalid DNS query received.
+Domain: example.com | Type: 1
+CACHE MISS: example.com
+Forwarding request to upstream DNS...
+CACHE INSERT: example.com
+Response sent to client.
+
+Domain: example.com | Type: 1
+CACHE HIT: example.com
+
+Domain: example.com | Type: 1
+CACHE HIT: example.com
+
+Domain: example.com | Type: 28
+CACHE MISS: example.com
+Forwarding request to upstream DNS...
+CACHE INSERT: example.com
+Response sent to client.
+
+Domain: example.com | Type: 28
+CACHE HIT: example.com
+
+Domain: example.com | Type: 16
+CACHE MISS: example.com
+Forwarding request to upstream DNS...
+CACHE INSERT: example.com
+Response sent to client.
+
+Domain: example.com | Type: 1
+CACHE MISS: example.com
+Forwarding request to upstream DNS...
+CACHE INSERT: example.com
+Response sent to client.
+
+Domain: . | Type: 1
+CACHE MISS: .
+Forwarding request to upstream DNS...
+CACHE INSERT: .
+Response sent to client.
+
+Domain: multi.test | Type: 1
+CACHE MISS: multi.test
+Forwarding request to upstream DNS...
+CACHE INSERT: multi.test
+Response sent to client.
+
+Domain: multi.test | Type: 1
+CACHE HIT: multi.test
+
+Domain: multi.test | Type: 1
+CACHE HIT: multi.test
+
+Domain: multi.test | Type: 1
+CACHE EXPIRED: multi.test
+CACHE MISS: multi.test
+Forwarding request to upstream DNS...
+CACHE INSERT: multi.test
+Response sent to client.
+
+Domain: cname.test | Type: 1
+CACHE MISS: cname.test
+Forwarding request to upstream DNS...
+CACHE INSERT: cname.test
+Response sent to client.
+
+Domain: cname.test | Type: 1
+CACHE HIT: cname.test
+
+Domain: nx.test | Type: 1
+CACHE MISS: nx.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: nx.test | Type: 1
+CACHE MISS: nx.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: servfail.test | Type: 1
+CACHE MISS: servfail.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: servfail.test | Type: 1
+CACHE MISS: servfail.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: tc.test | Type: 1
+CACHE MISS: tc.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: tc.test | Type: 1
+CACHE MISS: tc.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: zero.test | Type: 1
+CACHE MISS: zero.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: zero.test | Type: 1
+CACHE MISS: zero.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: noans.test | Type: 1
+CACHE MISS: noans.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: noans.test | Type: 1
+CACHE MISS: noans.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: lie.test | Type: 1
+CACHE MISS: lie.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: lie.test | Type: 1
+CACHE MISS: lie.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: trunc.test | Type: 1
+CACHE MISS: trunc.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: trunc.test | Type: 1
+CACHE MISS: trunc.test
+Forwarding request to upstream DNS...
+Response sent to client.
+
+Domain: badid.test | Type: 1
+CACHE MISS: badid.test
+Forwarding request to upstream DNS...
+Upstream DNS timeout or error.
+
+Domain: badid.test | Type: 1
+CACHE MISS: badid.test
+Forwarding request to upstream DNS...
+Upstream DNS timeout or error.
+
+Domain: noqr.test | Type: 1
+CACHE MISS: noqr.test
+Forwarding request to upstream DNS...
+Upstream DNS timeout or error.
+
+Domain: noqr.test | Type: 1
+CACHE MISS: noqr.test
+Forwarding request to upstream DNS...
+Upstream DNS timeout or error.
+
+Domain: drop.test | Type: 1
+CACHE MISS: drop.test
+Forwarding request to upstream DNS...
+Upstream DNS timeout or error.
+
+Domain: authonly.test | Type: 1
+CACHE MISS: authonly.test
+Forwarding request to upstream DNS...
+CACHE INSERT: authonly.test
+Response sent to client.
+
+Domain: authonly.test | Type: 1
+CACHE HIT: authonly.test
+
+Domain: ttl5.short.test | Type: 1
+CACHE MISS: ttl5.short.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl5.short.test
+Response sent to client.
+
+Domain: ttl5.short.test | Type: 1
+CACHE HIT: ttl5.short.test
+
+Domain: ttl5.short.test | Type: 1
+CACHE EXPIRED: ttl5.short.test
+CACHE MISS: ttl5.short.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl5.short.test
+Response sent to client.
+
+Domain: ttl5.short.test | Type: 1
+CACHE HIT: ttl5.short.test
+
+Domain: ttl9000.e0.test | Type: 1
+CACHE MISS: ttl9000.e0.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e0.test
+Response sent to client.
+
+Domain: ttl9000.e1.test | Type: 1
+CACHE MISS: ttl9000.e1.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e1.test
+Response sent to client.
+
+Domain: ttl9000.e2.test | Type: 1
+CACHE MISS: ttl9000.e2.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e2.test
+Response sent to client.
+
+Domain: ttl9000.e3.test | Type: 1
+CACHE MISS: ttl9000.e3.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e3.test
+Response sent to client.
+
+Domain: ttl9000.e4.test | Type: 1
+CACHE MISS: ttl9000.e4.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e4.test
+Response sent to client.
+
+Domain: ttl9000.e5.test | Type: 1
+CACHE MISS: ttl9000.e5.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e5.test
+Response sent to client.
+
+Domain: ttl9000.e6.test | Type: 1
+CACHE MISS: ttl9000.e6.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e6.test
+Response sent to client.
+
+Domain: ttl9000.e7.test | Type: 1
+CACHE MISS: ttl9000.e7.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e7.test
+Response sent to client.
+
+Domain: ttl9000.e8.test | Type: 1
+CACHE MISS: ttl9000.e8.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e8.test
+Response sent to client.
+
+Domain: ttl9000.e9.test | Type: 1
+CACHE MISS: ttl9000.e9.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e9.test
+Response sent to client.
+
+Domain: ttl9000.e10.test | Type: 1
+CACHE MISS: ttl9000.e10.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e10.test
+Response sent to client.
+
+Domain: ttl9000.e11.test | Type: 1
+CACHE MISS: ttl9000.e11.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e11.test
+Response sent to client.
+
+Domain: ttl9000.e12.test | Type: 1
+CACHE MISS: ttl9000.e12.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e12.test
+Response sent to client.
+
+Domain: ttl9000.e13.test | Type: 1
+CACHE MISS: ttl9000.e13.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e13.test
+Response sent to client.
+
+Domain: ttl9000.e14.test | Type: 1
+CACHE MISS: ttl9000.e14.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e14.test
+Response sent to client.
+
+Domain: ttl9000.e15.test | Type: 1
+CACHE MISS: ttl9000.e15.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e15.test
+Response sent to client.
+
+Domain: ttl9000.e16.test | Type: 1
+CACHE MISS: ttl9000.e16.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e16.test
+Response sent to client.
+
+Domain: ttl9000.e17.test | Type: 1
+CACHE MISS: ttl9000.e17.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e17.test
+Response sent to client.
+
+Domain: ttl9000.e18.test | Type: 1
+CACHE MISS: ttl9000.e18.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e18.test
+Response sent to client.
+
+Domain: ttl9000.e19.test | Type: 1
+CACHE MISS: ttl9000.e19.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e19.test
+Response sent to client.
+
+Domain: ttl9000.e20.test | Type: 1
+CACHE MISS: ttl9000.e20.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e20.test
+Response sent to client.
+
+Domain: ttl9000.e21.test | Type: 1
+CACHE MISS: ttl9000.e21.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e21.test
+Response sent to client.
+
+Domain: ttl9000.e22.test | Type: 1
+CACHE MISS: ttl9000.e22.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e22.test
+Response sent to client.
+
+Domain: ttl9000.e23.test | Type: 1
+CACHE MISS: ttl9000.e23.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e23.test
+Response sent to client.
+
+Domain: ttl9000.e24.test | Type: 1
+CACHE MISS: ttl9000.e24.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e24.test
+Response sent to client.
+
+Domain: ttl9000.e25.test | Type: 1
+CACHE MISS: ttl9000.e25.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e25.test
+Response sent to client.
+
+Domain: ttl9000.e26.test | Type: 1
+CACHE MISS: ttl9000.e26.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e26.test
+Response sent to client.
+
+Domain: ttl9000.e27.test | Type: 1
+CACHE MISS: ttl9000.e27.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e27.test
+Response sent to client.
+
+Domain: ttl9000.e28.test | Type: 1
+CACHE MISS: ttl9000.e28.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e28.test
+Response sent to client.
+
+Domain: ttl9000.e29.test | Type: 1
+CACHE MISS: ttl9000.e29.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e29.test
+Response sent to client.
+
+Domain: ttl9000.e30.test | Type: 1
+CACHE MISS: ttl9000.e30.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e30.test
+Response sent to client.
+
+Domain: ttl9000.e31.test | Type: 1
+CACHE MISS: ttl9000.e31.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e31.test
+Response sent to client.
+
+Domain: ttl9000.e32.test | Type: 1
+CACHE MISS: ttl9000.e32.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e32.test
+Response sent to client.
+
+Domain: ttl9000.e33.test | Type: 1
+CACHE MISS: ttl9000.e33.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e33.test
+Response sent to client.
+
+Domain: ttl9000.e34.test | Type: 1
+CACHE MISS: ttl9000.e34.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e34.test
+Response sent to client.
+
+Domain: ttl9000.e35.test | Type: 1
+CACHE MISS: ttl9000.e35.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e35.test
+Response sent to client.
+
+Domain: ttl9000.e36.test | Type: 1
+CACHE MISS: ttl9000.e36.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e36.test
+Response sent to client.
+
+Domain: ttl9000.e37.test | Type: 1
+CACHE MISS: ttl9000.e37.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e37.test
+Response sent to client.
+
+Domain: ttl9000.e38.test | Type: 1
+CACHE MISS: ttl9000.e38.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e38.test
+Response sent to client.
+
+Domain: ttl9000.e39.test | Type: 1
+CACHE MISS: ttl9000.e39.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e39.test
+Response sent to client.
+
+Domain: ttl9000.e40.test | Type: 1
+CACHE MISS: ttl9000.e40.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e40.test
+Response sent to client.
+
+Domain: ttl9000.e41.test | Type: 1
+CACHE MISS: ttl9000.e41.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e41.test
+Response sent to client.
+
+Domain: ttl9000.e42.test | Type: 1
+CACHE MISS: ttl9000.e42.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e42.test
+Response sent to client.
+
+Domain: ttl9000.e43.test | Type: 1
+CACHE MISS: ttl9000.e43.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e43.test
+Response sent to client.
+
+Domain: ttl9000.e44.test | Type: 1
+CACHE MISS: ttl9000.e44.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e44.test
+Response sent to client.
+
+Domain: ttl9000.e45.test | Type: 1
+CACHE MISS: ttl9000.e45.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e45.test
+Response sent to client.
+
+Domain: ttl9000.e46.test | Type: 1
+CACHE MISS: ttl9000.e46.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e46.test
+Response sent to client.
+
+Domain: ttl9000.e47.test | Type: 1
+CACHE MISS: ttl9000.e47.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e47.test
+Response sent to client.
+
+Domain: ttl9000.e48.test | Type: 1
+CACHE MISS: ttl9000.e48.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e48.test
+Response sent to client.
+
+Domain: ttl9000.e49.test | Type: 1
+CACHE MISS: ttl9000.e49.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e49.test
+Response sent to client.
+
+Domain: ttl9000.e50.test | Type: 1
+CACHE MISS: ttl9000.e50.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e50.test
+Response sent to client.
+
+Domain: ttl9000.e51.test | Type: 1
+CACHE MISS: ttl9000.e51.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e51.test
+Response sent to client.
+
+Domain: ttl9000.e52.test | Type: 1
+CACHE MISS: ttl9000.e52.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e52.test
+Response sent to client.
+
+Domain: ttl9000.e53.test | Type: 1
+CACHE MISS: ttl9000.e53.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e53.test
+Response sent to client.
+
+Domain: ttl9000.e54.test | Type: 1
+CACHE MISS: ttl9000.e54.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e54.test
+Response sent to client.
+
+Domain: ttl9000.e55.test | Type: 1
+CACHE MISS: ttl9000.e55.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e55.test
+Response sent to client.
+
+Domain: ttl9000.e56.test | Type: 1
+CACHE MISS: ttl9000.e56.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e56.test
+Response sent to client.
+
+Domain: ttl9000.e57.test | Type: 1
+CACHE MISS: ttl9000.e57.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e57.test
+Response sent to client.
+
+Domain: ttl9000.e58.test | Type: 1
+CACHE MISS: ttl9000.e58.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e58.test
+Response sent to client.
+
+Domain: ttl9000.e59.test | Type: 1
+CACHE MISS: ttl9000.e59.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e59.test
+Response sent to client.
+
+Domain: ttl9000.e60.test | Type: 1
+CACHE MISS: ttl9000.e60.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e60.test
+Response sent to client.
+
+Domain: example.com | Type: 1
+CACHE HIT: example.com
+
+Domain: ttl9000.e61.test | Type: 1
+CACHE MISS: ttl9000.e61.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e61.test
+Response sent to client.
+
+Domain: ttl9000.e62.test | Type: 1
+CACHE MISS: ttl9000.e62.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e62.test
+Response sent to client.
+
+Domain: ttl9000.e63.test | Type: 1
+CACHE MISS: ttl9000.e63.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e63.test
+Response sent to client.
+
+Domain: ttl9000.e64.test | Type: 1
+CACHE MISS: ttl9000.e64.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e64.test
+Response sent to client.
+
+Domain: ttl9000.e65.test | Type: 1
+CACHE MISS: ttl9000.e65.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e65.test
+Response sent to client.
+
+Domain: ttl9000.e66.test | Type: 1
+CACHE MISS: ttl9000.e66.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e66.test
+Response sent to client.
+
+Domain: ttl9000.e67.test | Type: 1
+CACHE MISS: ttl9000.e67.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e67.test
+Response sent to client.
+
+Domain: ttl9000.e68.test | Type: 1
+CACHE MISS: ttl9000.e68.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e68.test
+Response sent to client.
+
+Domain: ttl9000.e69.test | Type: 1
+CACHE MISS: ttl9000.e69.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e69.test
+Response sent to client.
+
+Domain: ttl9000.e70.test | Type: 1
+CACHE MISS: ttl9000.e70.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e70.test
+Response sent to client.
+
+Domain: ttl9000.e71.test | Type: 1
+CACHE MISS: ttl9000.e71.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e71.test
+Response sent to client.
+
+Domain: ttl9000.e72.test | Type: 1
+CACHE MISS: ttl9000.e72.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e72.test
+Response sent to client.
+
+Domain: ttl9000.e73.test | Type: 1
+CACHE MISS: ttl9000.e73.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e73.test
+Response sent to client.
+
+Domain: ttl9000.e74.test | Type: 1
+CACHE MISS: ttl9000.e74.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e74.test
+Response sent to client.
+
+Domain: ttl9000.e75.test | Type: 1
+CACHE MISS: ttl9000.e75.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e75.test
+Response sent to client.
+
+Domain: ttl9000.e76.test | Type: 1
+CACHE MISS: ttl9000.e76.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e76.test
+Response sent to client.
+
+Domain: ttl9000.e77.test | Type: 1
+CACHE MISS: ttl9000.e77.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e77.test
+Response sent to client.
+
+Domain: ttl9000.e78.test | Type: 1
+CACHE MISS: ttl9000.e78.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e78.test
+Response sent to client.
+
+Domain: ttl9000.e79.test | Type: 1
+CACHE MISS: ttl9000.e79.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e79.test
+Response sent to client.
+
+Domain: ttl9000.e80.test | Type: 1
+CACHE MISS: ttl9000.e80.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e80.test
+Response sent to client.
+
+Domain: ttl9000.e81.test | Type: 1
+CACHE MISS: ttl9000.e81.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e81.test
+Response sent to client.
+
+Domain: ttl9000.e82.test | Type: 1
+CACHE MISS: ttl9000.e82.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e82.test
+Response sent to client.
+
+Domain: ttl9000.e83.test | Type: 1
+CACHE MISS: ttl9000.e83.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e83.test
+Response sent to client.
+
+Domain: ttl9000.e84.test | Type: 1
+CACHE MISS: ttl9000.e84.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e84.test
+Response sent to client.
+
+Domain: ttl9000.e85.test | Type: 1
+CACHE MISS: ttl9000.e85.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e85.test
+Response sent to client.
+
+Domain: ttl9000.e86.test | Type: 1
+CACHE MISS: ttl9000.e86.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e86.test
+Response sent to client.
+
+Domain: ttl9000.e87.test | Type: 1
+CACHE MISS: ttl9000.e87.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e87.test
+Response sent to client.
+
+Domain: ttl9000.e88.test | Type: 1
+CACHE MISS: ttl9000.e88.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e88.test
+Response sent to client.
+
+Domain: ttl9000.e89.test | Type: 1
+CACHE MISS: ttl9000.e89.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e89.test
+Response sent to client.
+
+Domain: ttl9000.e90.test | Type: 1
+CACHE MISS: ttl9000.e90.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e90.test
+Response sent to client.
+
+Domain: ttl9000.e91.test | Type: 1
+CACHE MISS: ttl9000.e91.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e91.test
+Response sent to client.
+
+Domain: ttl9000.e92.test | Type: 1
+CACHE MISS: ttl9000.e92.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e92.test
+Response sent to client.
+
+Domain: ttl9000.e93.test | Type: 1
+CACHE MISS: ttl9000.e93.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e93.test
+Response sent to client.
+
+Domain: ttl9000.e94.test | Type: 1
+CACHE MISS: ttl9000.e94.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e94.test
+Response sent to client.
+
+Domain: ttl9000.e95.test | Type: 1
+CACHE MISS: ttl9000.e95.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e95.test
+Response sent to client.
+
+Domain: ttl9000.e96.test | Type: 1
+CACHE MISS: ttl9000.e96.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e96.test
+Response sent to client.
+
+Domain: ttl9000.e97.test | Type: 1
+CACHE MISS: ttl9000.e97.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e97.test
+Response sent to client.
+
+Domain: ttl9000.e98.test | Type: 1
+CACHE MISS: ttl9000.e98.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e98.test
+Response sent to client.
+
+Domain: ttl9000.e99.test | Type: 1
+CACHE MISS: ttl9000.e99.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e99.test
+Response sent to client.
+
+Domain: ttl9000.e100.test | Type: 1
+CACHE MISS: ttl9000.e100.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e100.test
+Response sent to client.
+
+Domain: ttl9000.e101.test | Type: 1
+CACHE MISS: ttl9000.e101.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e101.test
+Response sent to client.
+
+Domain: ttl9000.e102.test | Type: 1
+CACHE MISS: ttl9000.e102.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e102.test
+Response sent to client.
+
+Domain: ttl9000.e103.test | Type: 1
+CACHE MISS: ttl9000.e103.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e103.test
+Response sent to client.
+
+Domain: ttl9000.e104.test | Type: 1
+CACHE MISS: ttl9000.e104.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e104.test
+Response sent to client.
+
+Domain: ttl9000.e105.test | Type: 1
+CACHE MISS: ttl9000.e105.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e105.test
+Response sent to client.
+
+Domain: ttl9000.e106.test | Type: 1
+CACHE MISS: ttl9000.e106.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e106.test
+Response sent to client.
+
+Domain: ttl9000.e107.test | Type: 1
+CACHE MISS: ttl9000.e107.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e107.test
+Response sent to client.
+
+Domain: ttl9000.e108.test | Type: 1
+CACHE MISS: ttl9000.e108.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e108.test
+Response sent to client.
+
+Domain: ttl9000.e109.test | Type: 1
+CACHE MISS: ttl9000.e109.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e109.test
+Response sent to client.
+
+Domain: ttl9000.e110.test | Type: 1
+CACHE MISS: ttl9000.e110.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e110.test
+Response sent to client.
+
+Domain: ttl9000.e111.test | Type: 1
+CACHE MISS: ttl9000.e111.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e111.test
+Response sent to client.
+
+Domain: ttl9000.e112.test | Type: 1
+CACHE MISS: ttl9000.e112.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e112.test
+Response sent to client.
+
+Domain: ttl9000.e113.test | Type: 1
+CACHE MISS: ttl9000.e113.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e113.test
+Response sent to client.
+
+Domain: ttl9000.e114.test | Type: 1
+CACHE MISS: ttl9000.e114.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e114.test
+Response sent to client.
+
+Domain: ttl9000.e115.test | Type: 1
+CACHE MISS: ttl9000.e115.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e115.test
+Response sent to client.
+
+Domain: ttl9000.e116.test | Type: 1
+CACHE MISS: ttl9000.e116.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e116.test
+Response sent to client.
+
+Domain: ttl9000.e117.test | Type: 1
+CACHE MISS: ttl9000.e117.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e117.test
+Response sent to client.
+
+Domain: ttl9000.e118.test | Type: 1
+CACHE MISS: ttl9000.e118.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e118.test
+Response sent to client.
+
+Domain: ttl9000.e119.test | Type: 1
+CACHE MISS: ttl9000.e119.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing example.com
+CACHE INSERT: ttl9000.e119.test
+Response sent to client.
+
+Domain: ttl9000.e120.test | Type: 1
+CACHE MISS: ttl9000.e120.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing example.com
+CACHE INSERT: ttl9000.e120.test
+Response sent to client.
+
+Domain: ttl9000.e121.test | Type: 1
+CACHE MISS: ttl9000.e121.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing example.com
+CACHE INSERT: ttl9000.e121.test
+Response sent to client.
+
+Domain: ttl9000.e122.test | Type: 1
+CACHE MISS: ttl9000.e122.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing .
+CACHE INSERT: ttl9000.e122.test
+Response sent to client.
+
+Domain: ttl9000.e123.test | Type: 1
+CACHE MISS: ttl9000.e123.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing multi.test
+CACHE INSERT: ttl9000.e123.test
+Response sent to client.
+
+Domain: ttl9000.e124.test | Type: 1
+CACHE MISS: ttl9000.e124.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing cname.test
+CACHE INSERT: ttl9000.e124.test
+Response sent to client.
+
+Domain: ttl9000.e125.test | Type: 1
+CACHE MISS: ttl9000.e125.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing authonly.test
+CACHE INSERT: ttl9000.e125.test
+Response sent to client.
+
+Domain: ttl9000.e126.test | Type: 1
+CACHE MISS: ttl9000.e126.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl5.short.test
+CACHE INSERT: ttl9000.e126.test
+Response sent to client.
+
+Domain: ttl9000.e127.test | Type: 1
+CACHE MISS: ttl9000.e127.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e0.test
+CACHE INSERT: ttl9000.e127.test
+Response sent to client.
+
+Domain: ttl9000.e128.test | Type: 1
+CACHE MISS: ttl9000.e128.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e1.test
+CACHE INSERT: ttl9000.e128.test
+Response sent to client.
+
+Domain: ttl9000.e129.test | Type: 1
+CACHE MISS: ttl9000.e129.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e2.test
+CACHE INSERT: ttl9000.e129.test
+Response sent to client.
+
+Domain: ttl9000.e130.test | Type: 1
+CACHE MISS: ttl9000.e130.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e3.test
+CACHE INSERT: ttl9000.e130.test
+Response sent to client.
+
+Domain: ttl9000.e131.test | Type: 1
+CACHE MISS: ttl9000.e131.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e4.test
+CACHE INSERT: ttl9000.e131.test
+Response sent to client.
+
+Domain: ttl9000.e132.test | Type: 1
+CACHE MISS: ttl9000.e132.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e5.test
+CACHE INSERT: ttl9000.e132.test
+Response sent to client.
+
+Domain: ttl9000.e133.test | Type: 1
+CACHE MISS: ttl9000.e133.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e6.test
+CACHE INSERT: ttl9000.e133.test
+Response sent to client.
+
+Domain: ttl9000.e134.test | Type: 1
+CACHE MISS: ttl9000.e134.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e7.test
+CACHE INSERT: ttl9000.e134.test
+Response sent to client.
+
+Domain: ttl9000.e0.test | Type: 1
+CACHE MISS: ttl9000.e0.test
+Forwarding request to upstream DNS...
+LRU EVICTION: Removing ttl9000.e8.test
+CACHE INSERT: ttl9000.e0.test
+Response sent to client.
+
+Domain: ttl9000.e130.test | Type: 1
+CACHE HIT: ttl9000.e130.test
+
+Domain: example.com | Type: 1
+CACHE HIT: example.com
+
+Domain: ttl9000.e100.test | Type: 1
+CACHE HIT: ttl9000.e100.test
+
+Domain: ttl9000.e101.test | Type: 1
+CACHE HIT: ttl9000.e101.test
+
+Domain: ttl9000.e102.test | Type: 1
+CACHE EXPIRED: ttl9000.e102.test
+CACHE EXPIRED: ttl9000.e44.test
+CACHE MISS: ttl9000.e102.test
+Forwarding request to upstream DNS...
+CACHE INSERT: ttl9000.e102.test
+Response sent to client.
+
